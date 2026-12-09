@@ -45,7 +45,7 @@ def _read(path: Path) -> str:
     """SQL of a migration. A folder is the concatenation of its files in file name order (01_..., 02_...)."""
     if not path.is_dir():
         return _read_file(path)
-    parts = sorted(path.iterdir())
+    parts = sorted(p for p in path.iterdir() if not p.name.startswith("."))  # ignore .DS_Store etc.
     for part in parts:
         if not PART_NAME.match(part.name):
             raise MigrationError(f"Invalid file name {part.name!r} in {path.name}/, expected e.g. 03_tablename.sql")
